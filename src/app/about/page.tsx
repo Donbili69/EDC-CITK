@@ -16,7 +16,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="grid-field border-b border-line">
+      <section className="border-b border-line">
         <div className="container-page py-16 md:py-24">
           <p className="text-small text-ink-600">About EDC CITK</p>
           <h1 className="mt-2 max-w-[22ch] text-display-lg font-medium md:text-display-xl">

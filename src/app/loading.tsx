@@ -5,12 +5,12 @@
 export default function Loading() {
   return (
     <div className="container-page py-24">
-      <div className="h-6 w-40 animate-pulse bg-ink/10" />
-      <div className="mt-4 h-10 w-80 max-w-full animate-pulse bg-ink/10" />
+      <div className="h-6 w-40 bg-ink/10" />
+      <div className="mt-4 h-10 w-80 max-w-full bg-ink/10" />
       <div className="mt-8 grid gap-5 md:grid-cols-3">
-        <div className="h-48 animate-pulse bg-ink/5" />
-        <div className="h-48 animate-pulse bg-ink/5" />
-        <div className="h-48 animate-pulse bg-ink/5" />
+        <div className="h-48 bg-ink/5" />
+        <div className="h-48 bg-ink/5" />
+        <div className="h-48 bg-ink/5" />
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="font-display text-display-md font-medium tracking-tight">
           EDC CITK
@@ -53,7 +53,9 @@ export function Navbar() {
             <span
               className={`block h-[1.5px] w-6 bg-ink transition-transform ${open ? "translate-y-[6.5px] rotate-45" : ""}`}
             />
-            <span className={`block h-[1.5px] w-6 bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
+            <span
+              className={`block h-[1.5px] w-6 bg-ink transition-opacity ${open ? "opacity-0" : ""}`}
+            />
             <span
               className={`block h-[1.5px] w-6 bg-ink transition-transform ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`}
             />
