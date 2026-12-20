@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { EventCard } from "@/components/sections/EventCard";
 import { EventStatusBadge } from "@/components/sections/EventStatusBadge";
 import { getEvents, getEventBySlug, getRelatedEvents } from "@/lib/api/events";
-import { formatDate } from "@/lib/utils/format";
+import { formatAcademicYear, formatDate } from "@/lib/utils/format";
 
 // Next 15+/16: route params arrive as a Promise and must be awaited.
 type Props = { params: Promise<{ slug: string }> };
@@ -42,11 +43,13 @@ export default async function EventDetailPage({ params }: Props) {
 
   return (
     <article className="container-page py-12 md:py-16">
-      <Link href="/events" className="text-small text-ink-600 hover:text-ink">
-        &larr; All events
-      </Link>
-
-      <div className="mt-6 h-48 bg-ink/5 md:h-72" aria-hidden="true" />
+      <Breadcrumbs items={[{ label: "Events", href: "/events" }, { label: event.title }]} />
+      <MediaImage
+        src={event.coverImage}
+        alt={`Banner for ${event.title}`}
+        aspect="16/9"
+        className="mt-6 md:max-w-3xl"
+      />
 
       <header className="mt-8">
         <div className="flex flex-wrap gap-2">
@@ -66,12 +69,12 @@ export default async function EventDetailPage({ params }: Props) {
           </div>
           <div>
             <dt className="text-ink-400">Academic year</dt>
-            <dd className="mt-0.5 font-medium">{event.academicYear}</dd>
+            <dd className="mt-0.5 font-medium">{formatAcademicYear(event.academicYear)}</dd>
           </div>
         </dl>
 
-        {canRegister && (
-          <Button href={event.registrationUrl!} className="mt-6">
+        {canRegister && event.registrationUrl && (
+          <Button href={event.registrationUrl} className="mt-6">
             Register
           </Button>
         )}
@@ -115,8 +118,13 @@ export default async function EventDetailPage({ params }: Props) {
         {event.gallery.length > 0 && (
           <DetailSection title="Photos">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {event.gallery.map((src) => (
-                <div key={src} className="aspect-[4/3] bg-ink/5" aria-hidden="true" />
+              {event.gallery.map((src, index) => (
+                <MediaImage
+                  key={`${index}-${src}`}
+                  src={src}
+                  alt={`Photo ${index + 1} from ${event.title}`}
+                  aspect="4/3"
+                />
               ))}
             </div>
           </DetailSection>
