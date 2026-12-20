@@ -1,12 +1,15 @@
 import type { EventSummary } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { EventCard } from "@/components/sections/EventCard";
+import { Section } from "@/components/ui/Section";
 
 export function UpcomingEvents({ events }: { events: EventSummary[] }) {
+  if (events.length === 0) return null;
+
   return (
-    <section className="border-b border-line py-16 md:py-20">
-      <div className="container-page">
-        <div className="flex items-end justify-between">
+    <Section>
+      <div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-display-md font-medium">Upcoming events</h2>
           <Button href="/events" variant="ghost" className="hidden px-0 md:inline-flex">
             View all events
@@ -14,8 +17,8 @@ export function UpcomingEvents({ events }: { events: EventSummary[] }) {
         </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {events.map((event, i) => (
-            <EventCard key={event.slug} event={event} featured={i === 0} />
+          {events.map((event) => (
+            <EventCard key={event.slug} event={event} />
           ))}
         </div>
 
@@ -23,6 +26,6 @@ export function UpcomingEvents({ events }: { events: EventSummary[] }) {
           View all events
         </Button>
       </div>
-    </section>
+    </Section>
   );
 }
