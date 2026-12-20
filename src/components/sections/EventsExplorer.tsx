@@ -118,7 +118,7 @@ export function EventsExplorer({ events, years, categories }: EventsExplorerProp
 
       <div role="tabpanel" className="mt-8">
         {pageItems.length === 0 ? (
-          <p className="border border-dashed border-line py-16 text-center text-ink-600">
+          <p className="border border-dashed border-line py-16 text-ink-600">
             No {status} events match these filters.
           </p>
         ) : (

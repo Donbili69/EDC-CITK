@@ -24,7 +24,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: `${siteConfig.name} — ${siteConfig.fullName}`, template: `%s — ${siteConfig.name}` },
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.fullName}`,
+    template: `%s — ${siteConfig.name}`,
+  },
   description: siteConfig.description,
   openGraph: {
     title: siteConfig.name,
@@ -37,7 +40,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>

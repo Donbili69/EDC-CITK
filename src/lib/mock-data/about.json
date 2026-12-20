@@ -1,18 +1,32 @@
 {
-  "headline": "Built by students who refused to wait for permission to start.",
-  "intro": "Placeholder: replace with a short introduction to EDC CITK in the club's own words.",
-  "vision": "Placeholder: replace with the club's official vision statement.",
-  "mission": "Placeholder: replace with the club's official mission statement.",
+  "headline": "Student-led entrepreneurship at CITK.",
+  "intro": "The Entrepreneurship Development Club (EDC), CITK exists to inspire, educate and support students who are passionate about entrepreneurship, and to help them build the skills, knowledge and confidence to launch startups, lead initiatives and solve real-world problems.",
+  "vision": "To become a catalyst for entrepreneurial excellence by nurturing a community of forward-thinking individuals who will drive change, create sustainable businesses and have a lasting impact on society, and to position the club as a hub for innovation, creativity and collaboration that influences the local economy and inspires the next generation of entrepreneurs.",
+  "mission": "To foster a thriving entrepreneurial and creative ecosystem that empowers students to develop innovative ideas, turn them into viable businesses and contribute to economic growth, by providing resources, mentorship and hands-on experience that build entrepreneurial leadership and creative thinking.",
   "objectives": [
-    "Placeholder objective: foster an entrepreneurial mindset among students.",
-    "Placeholder objective: connect students with mentors and industry.",
-    "Placeholder objective: support ideas from first spark to first venture.",
-    "Placeholder objective: build a lasting alumni and startup network."
+    "Promote an entrepreneurial mindset through workshops, guest lectures and interactive sessions.",
+    "Facilitate networking with entrepreneurs, industry leaders, mentors and investors.",
+    "Offer practical exposure through business plan competitions, startup incubator programs, hackathons and ideation sessions.",
+    "Build essential skills such as marketing, finance, leadership and product development through training programs.",
+    "Support business ventures with guidance, mentorship and resources to help students develop and launch their ideas.",
+    "Foster collaboration between students, faculty and external organizations to encourage interdisciplinary innovation."
   ],
   "whatWeDo": [
-    { "title": "Events & competitions", "description": "Placeholder: pitch days, ideathons and summits." },
-    { "title": "Workshops & talks", "description": "Placeholder: skill-building sessions and founder talks." },
-    { "title": "Mentorship", "description": "Placeholder: pairing student teams with experienced mentors." },
-    { "title": "Industry connect", "description": "Placeholder: bridging campus ideas and real-world partners." }
+    {
+      "title": "Competitions and events",
+      "description": "Pitch-making and idea competitions, case study contests, a virtual trading competition and the annual E-Summit, Udbhav."
+    },
+    {
+      "title": "Workshops and talks",
+      "description": "Workshops, guest lectures and interactive sessions with entrepreneurs, industry leaders and mentors."
+    },
+    {
+      "title": "Mentorship and venture support",
+      "description": "Guidance, mentorship and resources for students who are developing and launching their business ideas."
+    },
+    {
+      "title": "Industry and community links",
+      "description": "Partnerships with local and national businesses and startup ecosystems, and work with local businesses to address real needs."
+    }
   ]
 }

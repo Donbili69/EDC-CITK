@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { EventSummary } from "@/lib/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { MediaImage } from "@/components/ui/MediaImage";
 import { EventStatusBadge } from "@/components/sections/EventStatusBadge";
 import { formatDate } from "@/lib/utils/format";
 
@@ -19,7 +20,7 @@ export function EventCard({
   return (
     <Link href={`/events/${event.slug}`} className="block h-full">
       <Card featured={featured} className="h-full p-5 transition-colors hover:border-ink/40">
-        <div className="mb-4 h-32 bg-ink/5" aria-hidden="true" />
+        <MediaImage src={event.coverImage} alt="" aspect="16/9" className="mb-4" />
         <div className="flex flex-wrap gap-2">
           <Badge tone="signal">{event.category}</Badge>
           {showStatus && <EventStatusBadge status={event.status} />}
