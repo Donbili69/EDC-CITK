@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function Loading() {
   return (
-    <div className="container-page py-24">
+    <div aria-busy="true" className="container-page py-24">
       <Skeleton className="h-6 w-40" />
       <Skeleton className="mt-4 h-10 w-80 max-w-full" />
       <div className="mt-8 grid gap-5 md:grid-cols-3">
