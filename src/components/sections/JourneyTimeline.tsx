@@ -18,7 +18,7 @@ export function JourneyTimeline({ milestones }: { milestones: TimelineMilestone[
           <li key={`${m.date}-${m.title}`} className="relative pb-8 pl-8 last:pb-0">
             <span
               aria-hidden="true"
-              className={`absolute top-2 -left-[5px] h-2.5 w-2.5 ${open ? "bg-signal" : "bg-ink-200"}`}
+              className={`absolute -left-[5px] top-2 h-2.5 w-2.5 ${open ? "bg-signal" : "bg-ink-200"}`}
             />
             <button
               type="button"

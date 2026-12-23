@@ -1,32 +1,49 @@
 {
   "headline": "Student-led entrepreneurship at CITK.",
-  "intro": "The Entrepreneurship Development Club (EDC), CITK exists to inspire, educate and support students who are passionate about entrepreneurship, and to help them build the skills, knowledge and confidence to launch startups, lead initiatives and solve real-world problems.",
-  "vision": "To become a catalyst for entrepreneurial excellence by nurturing a community of forward-thinking individuals who will drive change, create sustainable businesses and have a lasting impact on society, and to position the club as a hub for innovation, creativity and collaboration that influences the local economy and inspires the next generation of entrepreneurs.",
-  "mission": "To foster a thriving entrepreneurial and creative ecosystem that empowers students to develop innovative ideas, turn them into viable businesses and contribute to economic growth, by providing resources, mentorship and hands-on experience that build entrepreneurial leadership and creative thinking.",
+  "intro": "The Entrepreneurship Development Club (EDC), CITK exists to inspire, educate and support students who are passionate about entrepreneurship.",
+  "aim": "Inspire, educate, and support students passionate about entrepreneurship to launch startups, lead initiatives, and solve real-world problems.",
+  "vision": "Become a catalyst for entrepreneurial excellence by nurturing forward-thinking individuals who drive change, create sustainable businesses, impact society, and position EDC CITK as a hub for innovation, creativity, and collaboration influencing the local economy.",
+  "mission": "Foster a thriving entrepreneurial and creative ecosystem at CITK empowering students to develop innovative ideas, transform them into viable businesses, contribute to economic growth, and cultivate entrepreneurial leadership through resources, mentorship, and hands-on experience.",
   "objectives": [
-    "Promote an entrepreneurial mindset through workshops, guest lectures and interactive sessions.",
-    "Facilitate networking with entrepreneurs, industry leaders, mentors and investors.",
-    "Offer practical exposure through business plan competitions, startup incubator programs, hackathons and ideation sessions.",
-    "Build essential skills such as marketing, finance, leadership and product development through training programs.",
-    "Support business ventures with guidance, mentorship and resources to help students develop and launch their ideas.",
-    "Foster collaboration between students, faculty and external organizations to encourage interdisciplinary innovation."
+    "Promote Entrepreneurial Mindset",
+    "Facilitate Networking",
+    "Offer Practical Exposure",
+    "Skill Development",
+    "Support Business Ventures",
+    "Foster Collaboration"
   ],
   "whatWeDo": [
     {
-      "title": "Competitions and events",
-      "description": "Pitch-making and idea competitions, case study contests, a virtual trading competition and the annual E-Summit, Udbhav."
+      "title": "Real-world challenges",
+      "description": "Engage with local businesses and the community to identify and address pressing needs through entrepreneurial solutions."
     },
     {
-      "title": "Workshops and talks",
-      "description": "Workshops, guest lectures and interactive sessions with entrepreneurs, industry leaders and mentors."
+      "title": "Interdisciplinary approach",
+      "description": "Bring together diverse talents across fields of study to encourage collaboration and broader perspectives in innovation and problem-solving."
     },
     {
-      "title": "Mentorship and venture support",
-      "description": "Guidance, mentorship and resources for students who are developing and launching their business ideas."
+      "title": "Student-led initiatives",
+      "description": "Give students leadership roles in organizing events, workshops, and programs while building hands-on responsibility."
     },
     {
-      "title": "Industry and community links",
-      "description": "Partnerships with local and national businesses and startup ecosystems, and work with local businesses to address real needs."
+      "title": "Strong industry connections",
+      "description": "Expose students to local and national businesses, venture capitalists, startup ecosystems, and professional networks."
+    },
+    {
+      "title": "Entrepreneurial mindset",
+      "description": "Develop critical thinking, problem-solving, leadership, innovation, and business-oriented thinking."
+    },
+    {
+      "title": "Startup incubation and support",
+      "description": "Provide mentorship, resources, networking opportunities, and support for students launching real-world ventures."
+    },
+    {
+      "title": "Industry exposure and collaborations",
+      "description": "Organize workshops, guest lectures, and industrial visits that connect students with entrepreneurs, investors, and business leaders."
+    },
+    {
+      "title": "Skill development and competency building",
+      "description": "Build hands-on experience in business planning, financial management, marketing strategies, and technological integration."
     }
   ]
 }

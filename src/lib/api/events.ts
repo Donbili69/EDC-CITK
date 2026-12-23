@@ -13,6 +13,7 @@ function toSummary(e: EventDetail): EventSummary {
     title: e.title,
     status: e.status,
     date: e.date,
+    endDate: e.endDate,
     venue: e.venue,
     coverImage: e.coverImage,
     category: e.category,

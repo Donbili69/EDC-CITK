@@ -14,12 +14,7 @@ export interface AcademicYear {
 }
 
 export type TeamTier =
-  | "faculty-mentor"
-  | "advisor"
-  | "chief"
-  | "convener"
-  | "incharge"
-  | "coordinator";
+  "faculty-mentor" | "advisor" | "chief" | "convener" | "incharge" | "coordinator";
 
 export interface Module {
   slug: string;
@@ -32,7 +27,8 @@ export interface EventSummary {
   title: string;
   status: EventStatus;
   date: string; // ISO date
-  venue: string;
+  endDate?: string; // ISO date
+  venue?: string;
   coverImage: string;
   category: string;
   academicYear: string;
@@ -194,11 +190,13 @@ export interface TimelineMilestone {
   date: string;
   title: string;
   description: string;
+  status?: "completed";
 }
 
 export interface AboutContent {
   headline: string;
   intro: string;
+  aim: string;
   vision: string;
   mission: string;
   objectives: string[];

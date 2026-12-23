@@ -20,6 +20,10 @@ export default async function AboutPage() {
     <>
       <PageHeader eyebrow="About" title={about.headline} intro={about.intro} />
 
+      <Section title="Aim" layout="split">
+        <p className="max-w-prose text-ink-600">{about.aim}</p>
+      </Section>
+
       <Section id="vision-mission" title="Vision and mission" layout="split">
         <div className="space-y-8">
           <div>

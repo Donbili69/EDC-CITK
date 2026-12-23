@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { EventsExplorer } from "@/components/sections/EventsExplorer";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { getEvents, getEventYears, getEventCategories } from "@/lib/api/events";
 
 export const metadata: Metadata = {
@@ -22,7 +24,20 @@ export default async function EventsPage() {
         intro="Upcoming, ongoing and past events, archived by academic year."
       />
       <div className="container-page py-10 md:py-12">
-        <EventsExplorer events={events} years={years} categories={categories} />
+        <Suspense
+          fallback={
+            <div aria-busy="true" className="space-y-6">
+              <Skeleton className="h-11 w-full" />
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <Skeleton className="h-64" />
+                <Skeleton className="h-64" />
+                <Skeleton className="h-64" />
+              </div>
+            </div>
+          }
+        >
+          <EventsExplorer events={events} years={years} categories={categories} />
+        </Suspense>
       </div>
     </>
   );

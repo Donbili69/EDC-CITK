@@ -61,12 +61,18 @@ export default async function EventDetailPage({ params }: Props) {
         <dl className="mt-6 grid gap-4 text-small sm:grid-cols-3">
           <div>
             <dt className="text-ink-400">Date</dt>
-            <dd className="mt-0.5 font-medium">{formatDate(event.date)}</dd>
+            <dd className="mt-0.5 font-medium">
+              {event.endDate
+                ? `${formatDate(event.date)}–${formatDate(event.endDate)}`
+                : formatDate(event.date)}
+            </dd>
           </div>
-          <div>
-            <dt className="text-ink-400">Venue</dt>
-            <dd className="mt-0.5 font-medium">{event.venue}</dd>
-          </div>
+          {event.venue && (
+            <div>
+              <dt className="text-ink-400">Venue</dt>
+              <dd className="mt-0.5 font-medium">{event.venue}</dd>
+            </div>
+          )}
           <div>
             <dt className="text-ink-400">Academic year</dt>
             <dd className="mt-0.5 font-medium">{formatAcademicYear(event.academicYear)}</dd>
@@ -111,9 +117,11 @@ export default async function EventDetailPage({ params }: Props) {
           </DetailSection>
         )}
 
-        <DetailSection title="Organizers">
-          <p className="text-ink-600">{event.organizers.join(", ")}</p>
-        </DetailSection>
+        {event.organizers.length > 0 && (
+          <DetailSection title="Organizers">
+            <p className="text-ink-600">{event.organizers.join(", ")}</p>
+          </DetailSection>
+        )}
 
         {event.gallery.length > 0 && (
           <DetailSection title="Photos">
