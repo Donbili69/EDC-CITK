@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config/site";
+import { getEnabledPaths } from "@/lib/config/navigation";
+import { getEvents } from "@/lib/api/events";
 
-// Static routes for now. Once Events/Initiatives/Alumni pages are built,
-// extend this by fetching slugs through lib/api and mapping them to entries,
-// the same way UpcomingEvents.tsx consumes lib/api/events.ts.
-export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/events", "/initiatives", "/ecosystem", "/team", "/alumni", "/achievements", "/connect"];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const events = await getEvents();
+  const routes = [...getEnabledPaths(), ...events.map((event) => `/events/${event.slug}`)];
 
-  return routes.map((route) => ({
-    url: `${siteConfig.url}${route}`,
+  return Array.from(new Set(routes)).map((route) => ({
+    url: new URL(route, siteConfig.url).toString(),
     lastModified: new Date(),
   }));
 }

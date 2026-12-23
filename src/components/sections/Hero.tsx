@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import type { EventSummary } from "@/lib/types";
 import { siteConfig } from "@/lib/config/site";
 import { formatDate } from "@/lib/utils/format";
+import { isRouteEnabled } from "@/lib/config/navigation";
 
 interface HeroProps {
   headline: string;
@@ -24,9 +25,11 @@ export function Hero({ headline, intro, nextEvent }: HeroProps) {
             <Button href="/events" variant="primary">
               Explore events
             </Button>
-            <Button href="/connect" variant="secondary">
-              Collaborate with us
-            </Button>
+            {isRouteEnabled("/connect/collaborate") && (
+              <Button href="/connect/collaborate" variant="secondary">
+                Collaborate with us
+              </Button>
+            )}
           </div>
         </div>
 

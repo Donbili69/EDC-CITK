@@ -2,34 +2,40 @@
   {
     "id": "m-001",
     "name": "Placeholder Member 01",
-    "role": "Chief Convener",
-    "tier": "chief",
+    "role": "Placeholder role",
+    "tier": "faculty-mentor",
     "academicYear": "2026-27",
     "photo": ""
   },
   {
     "id": "m-002",
     "name": "Placeholder Member 02",
-    "role": "Asst. Chief Convener",
-    "tier": "chief",
+    "role": "Placeholder role",
+    "tier": "faculty-mentor",
     "academicYear": "2026-27",
     "photo": ""
   },
   {
     "id": "m-003",
     "name": "Placeholder Member 03",
-    "role": "Convener, Events",
-    "tier": "convener",
-    "moduleSlug": "events",
+    "role": "Placeholder role",
+    "tier": "faculty-mentor",
     "academicYear": "2026-27",
     "photo": ""
   },
   {
     "id": "m-004",
     "name": "Placeholder Member 04",
-    "role": "Convener, Media",
-    "tier": "convener",
-    "moduleSlug": "media",
+    "role": "Placeholder role",
+    "tier": "faculty-mentor",
+    "academicYear": "2026-27",
+    "photo": ""
+  },
+  {
+    "id": "m-005",
+    "name": "Placeholder Member 05",
+    "role": "Placeholder role",
+    "tier": "chief",
     "academicYear": "2026-27",
     "photo": ""
   }

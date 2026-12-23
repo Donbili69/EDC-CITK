@@ -27,7 +27,10 @@ export function EventCard({
         </div>
         <h3 className="mt-3 text-body font-medium">{event.title}</h3>
         <p className="mt-1 text-small text-ink-600">
-          {formatDate(event.date)} &middot; {event.venue}
+          {event.endDate
+            ? `${formatDate(event.date)}–${formatDate(event.endDate)}`
+            : formatDate(event.date)}
+          {event.venue && <> &middot; {event.venue}</>}
         </p>
       </Card>
     </Link>

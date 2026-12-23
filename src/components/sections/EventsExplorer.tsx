@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { EventStatus, EventSummary } from "@/lib/types";
 import { Tabs } from "@/components/ui/Tabs";
 import { Select } from "@/components/ui/Input";
@@ -20,7 +21,37 @@ interface EventsExplorerProps {
 // real API arrives, this can move to query params + server-side filtering
 // without changing how the UI looks. The page owns data; this owns interaction.
 export function EventsExplorer({ events, years, categories }: EventsExplorerProps) {
-  const [status, setStatus] = useState<EventStatus>("upcoming");
+  const searchParams = useSearchParams();
+  const requestedStatus = searchParams.get("status");
+  const statusFromUrl: EventStatus =
+    requestedStatus === "upcoming" || requestedStatus === "ongoing" || requestedStatus === "past"
+      ? requestedStatus
+      : events.some((event) => event.status === "upcoming")
+        ? "upcoming"
+        : "past";
+
+  return (
+    <EventsExplorerContent
+      key={statusFromUrl}
+      events={events}
+      years={years}
+      categories={categories}
+      initialStatus={statusFromUrl}
+    />
+  );
+}
+
+interface EventsExplorerContentProps extends EventsExplorerProps {
+  initialStatus: EventStatus;
+}
+
+function EventsExplorerContent({
+  events,
+  years,
+  categories,
+  initialStatus,
+}: EventsExplorerContentProps) {
+  const [status, setStatus] = useState<EventStatus>(initialStatus);
   const [year, setYear] = useState("");
   const [category, setCategory] = useState("");
   const [page, setPage] = useState(1);

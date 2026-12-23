@@ -1,34 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import { formatDate } from "@/lib/utils/format";
-
-const columns = [
-  {
-    title: "Explore",
-    links: [
-      { href: "/about", label: "About" },
-      { href: "/events", label: "Events" },
-      { href: "/initiatives", label: "Initiatives" },
-      { href: "/ecosystem", label: "Ecosystem" },
-    ],
-  },
-  {
-    title: "People",
-    links: [
-      { href: "/team", label: "Team" },
-      { href: "/alumni", label: "Alumni" },
-      { href: "/achievements", label: "Achievements" },
-    ],
-  },
-  {
-    title: "Connect",
-    links: [
-      { href: "/connect", label: "Join EDC" },
-      { href: "/connect", label: "Collaborate" },
-      { href: "/connect", label: "Become a mentor" },
-    ],
-  },
-];
+import { footerGroups, visibleItems } from "@/lib/config/navigation";
 
 export function Footer() {
   return (
@@ -42,20 +15,30 @@ export function Footer() {
           </p>
         </div>
 
-        {columns.map((col) => (
-          <div key={col.title}>
-            <div className="text-micro uppercase tracking-wide text-on-panel/40">{col.title}</div>
-            <ul className="mt-3 flex flex-col gap-2">
-              {col.links.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-small text-on-panel/80 hover:text-on-panel">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {footerGroups.map((group) => {
+          const items = visibleItems(group.items);
+          if (items.length === 0) return null;
+
+          return (
+            <div key={group.title}>
+              <div className="text-micro uppercase tracking-wide text-on-panel/40">
+                {group.title}
+              </div>
+              <ul className="mt-3 flex flex-col gap-2">
+                {items.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="text-small text-on-panel/80 hover:text-on-panel"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
 
       <div className="border-t border-on-panel/15">
