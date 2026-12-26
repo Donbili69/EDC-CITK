@@ -4,6 +4,7 @@ These rules apply to every request in this repository. If a request conflicts
 with them, say so and ask before proceeding.
 
 ## 1. Project and scope
+
 - Project: the official website and scalable digital platform of the
   Entrepreneurship Development Club (EDC), CITK. Everyday name: "EDC CITK".
   Institute: Central Institute of Technology Kokrajhar.
@@ -16,6 +17,10 @@ with them, say so and ask before proceeding.
   must come from data in `src/lib/mock-data` through `src/lib/api`, never from JSX.
 
 ## 2. Source of truth and open items
+
+- Never add student names, email addresses, roll numbers, or student lists to
+  this repository. Publish member names or photos only after the lead confirms
+  consent.
 - Source of truth: the "EDC CITK Website Project Blueprint". `docs/COPILOT_BUILD_PROMPT.md`
   restates the frontend requirements. If this repo and the blueprint disagree,
   the blueprint wins; flag the difference instead of silently choosing.
@@ -31,6 +36,7 @@ with them, say so and ask before proceeding.
   Never invent real people, achievements, statistics, quotes or partner names.
 
 ## 3. Stack (do not change without lead approval)
+
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), Tailwind CSS 3.4.
   Do NOT upgrade Tailwind to v4. ESLint 9 flat config (`eslint.config.mjs`);
   `npm run lint` runs `eslint .`. Node 24 (see `.nvmrc`).
@@ -42,8 +48,10 @@ with them, say so and ask before proceeding.
   event handlers or browser APIs, and keep client components small and leaf-level.
 
 ## 4. Architecture and data flow
+
 Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
 `src/lib/api/*.ts` -> `src/components/sections/*` -> `src/app/<route>/page.tsx`.
+
 - `lib/types` mirrors the blueprint entities. One definition per shape.
 - `lib/api` functions are `async`, return typed data, and have stable signatures.
   Later only their bodies change (mock -> real fetch). Components never import
@@ -62,6 +70,7 @@ Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
   year, a team structure or a list of members in a component.
 
 ## 5. Design system rules (blueprint design brief)
+
 - Feel: premium university x startup ecosystem. Professional, modern,
   intelligent, energetic, credible.
 - Colour only through tokens in `tailwind.config.ts` / `globals.css`: `ink`,
@@ -78,6 +87,7 @@ Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
   base (mobile), `md` (tablet), `lg` (desktop). Check 360, 390, 768, 1024, 1280.
 
 ## 6. Code standards
+
 - TypeScript strict with `noUncheckedIndexedAccess`. No `any`, no `@ts-ignore`,
   no `eslint-disable`, no non-null assertions without a justifying comment.
 - Props are typed with named interfaces. Small components, one responsibility.
@@ -89,6 +99,7 @@ Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
   without an owner and a task ID.
 
 ## 7. Accessibility, performance, SEO, security (production bar)
+
 - Accessibility (WCAG 2.1 AA): landmarks, a skip link, logical heading order,
   labelled form controls, visible focus, 4.5:1 text contrast, meaningful `alt`
   (empty alt only for decorative images), 44px touch targets, keyboard-complete
@@ -107,6 +118,7 @@ Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
   (server validation belongs to the backend), no inline event-handler strings.
 
 ## 8. Mock data rules
+
 - JSON shaped exactly like the future API response. Realistic volume: enough
   items to exercise pagination (> page size), filters, empty and edge cases
   (missing optional fields, long titles, empty arrays).
@@ -114,6 +126,7 @@ Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
   until real assets exist; `MediaImage` renders a token-styled placeholder.
 
 ## 9. Workflow
+
 - One task = one branch (`feat/<task-id>-<name>`) = one pull request. Conventional
   commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`).
 - Before finishing any step run: `npm run typecheck && npm run lint && npm run build`.
@@ -124,12 +137,14 @@ Always in this order: `src/lib/types` -> `src/lib/mock-data/*.json` ->
   why" to the pull request description.
 
 ## 10. Definition of done
+
 Builds clean (typecheck, lint, build); mobile, tablet and desktop checked;
 keyboard-only walkthrough passes; no hardcoded content; reuses shared components;
 loading, empty and not-found states exist; metadata set; navigation updated;
 docs/TODO.md checkbox ticked; PR description written.
 
 ## 11. Never do
+
 Backend or admin work; new dependencies; Tailwind 4 migration; raw colours;
 hardcoded dates, names or numbers; invented facts; dead links; copy-pasted
 components; disabling lint or type rules; editing generated files

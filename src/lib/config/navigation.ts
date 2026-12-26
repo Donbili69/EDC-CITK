@@ -34,7 +34,7 @@ const eventsItem: NavItem = {
 const initiativesItem: NavItem = {
   label: "Initiatives",
   href: "/initiatives",
-  enabled: false,
+  enabled: true,
 };
 
 const ecosystemItem: NavItem = {

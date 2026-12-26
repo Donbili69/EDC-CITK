@@ -50,9 +50,20 @@ export default async function AboutPage() {
         </ol>
       </Section>
 
-      <Section id="what-we-do" title="What EDC does" layout="split">
+      <Section id="uniqueness" title="Uniqueness" layout="split">
         <dl className="divide-y divide-line border-y border-line">
-          {about.whatWeDo.map((item) => (
+          {about.uniqueness.map((item) => (
+            <div key={item.title} className="py-4">
+              <dt className="font-medium">{item.title}</dt>
+              <dd className="mt-1 text-small text-ink-600">{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="expected-outcomes" title="Expected outcomes" layout="split">
+        <dl className="divide-y divide-line border-y border-line">
+          {about.expectedOutcomes.map((item) => (
             <div key={item.title} className="py-4">
               <dt className="font-medium">{item.title}</dt>
               <dd className="mt-1 text-small text-ink-600">{item.description}</dd>
