@@ -1,6 +1,7 @@
 # EDC CITK Website — Frontend
 
-Next.js 14 (App Router) + TypeScript + Tailwind CSS.
+Next.js ^16.5.3 (App Router) + React ^19.3.1 + TypeScript + Tailwind CSS ^3.4.19.
+The project is frontend-only and currently reads typed mock data.
 
 ## Setup
 
@@ -11,19 +12,20 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. A pre-commit hook (via husky + lint-staged) runs
-automatically on `git commit` and lints/formats staged files — if it fails,
-fix the reported issue and commit again.
+Open http://localhost:3000. Husky and lint-staged run formatting and linting
+for staged files during commits.
 
 ### Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build (also what CI runs) |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript, no emit |
-| `npm run format` | Prettier, writes in place |
+| Command             | What it does                          |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Start the dev server                  |
+| `npm run build`     | Create the optimized production build |
+| `npm run start`     | Serve the production build            |
+| `npm run lint`      | Run ESLint on the repository          |
+| `npm run typecheck` | Run TypeScript without emitting files |
+| `npm run format`    | Format repository files with Prettier |
+|                     |
 
 ### CI
 
@@ -31,34 +33,46 @@ fix the reported issue and commit again.
 push to `main`. A PR with a red check should not be merged — this is the
 backstop for mistakes the pre-commit hook didn't catch.
 
+## Current routes
+
+- `/` — Home
+- `/about` — About EDC CITK
+- `/events` — Event archive
+- `/events/[slug]` — Event details
+- `/initiatives` — Proposed initiatives
+- `/robots.txt` and `/sitemap.xml` — generated metadata routes
+
 ## How this project is organized
 
 ```
 src/
-  app/                 Pages (Next.js App Router — one folder per route)
+  app/                 App Router pages, layouts, error/loading and metadata routes
   components/
     ui/                Shared primitives: Button, Card, Badge, Modal, Tabs,
-                        Pagination, Input/Textarea/Select. Reuse these, never
-                        style a one-off div or <input> when one of these fits.
-    layout/             Navbar, Footer — do not duplicate these per page.
-    sections/           Page-section building blocks (Hero, ImpactStats, etc).
-                        A page is just these stacked in app/*/page.tsx.
+                       Pagination, inputs, images, skeletons, and section layout
+    layout/            Shared Navbar, mobile menu, dropdown, and Footer
+    sections/          Home, About, Events, and Initiatives page building blocks
   lib/
-    types/              TypeScript interfaces matching the backend entities
-                        in the project blueprint. This is the contract.
-    mock-data/          JSON shaped exactly like future API responses.
-    api/                Functions pages call to get data. Today these read
-                        mock-data/*.json. When the backend is ready, only
-                        these files change — not your components.
-    config/site.ts      Site-wide constants (name, URL, socials). Read from
-                        here, don't hardcode these strings elsewhere.
-  app/loading.tsx       Shown while a page's data fetch is in flight.
-  app/error.tsx         Catches render/fetch errors per route segment.
-  app/not-found.tsx     Custom 404.
-  app/sitemap.ts         Auto-generated sitemap.xml — extend when new
-                        route groups (events, alumni...) go live.
-  app/robots.ts          robots.txt, points at the sitemap.
+    types/              Shared TypeScript domain contracts
+    mock-data/          JSON fixtures shaped like future API responses
+    api/                Typed async data-access functions for mock fixtures
+    config/             Site-wide settings and centralized navigation
+    utils/              Shared formatting and utility functions
 ```
+
+`src/app/loading.tsx`, `src/app/error.tsx`, and `src/app/not-found.tsx` provide
+shared route-segment feedback. `src/app/sitemap.ts` and `src/app/robots.ts`
+generate the sitemap and robots metadata.
+
+The current data flow for page content is:
+
+```
+src/lib/types -> src/lib/mock-data -> src/lib/api
+  -> src/components/sections -> src/app/<route>/page.tsx
+```
+
+Initiatives are proposal-stage mock content. The `/initiatives` route lists
+proposed items only; detail routes are not implemented.
 
 ## The one rule that matters most
 

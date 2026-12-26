@@ -52,14 +52,15 @@ export interface EventDetail extends EventSummary {
 export interface Initiative {
   slug: string;
   title: string;
-  description: string;
-  objective: string;
-  activities: string[];
-  impact: string;
-  relatedEventSlugs: string[];
-  academicYear: AcademicYearId;
-  gallery: string[];
-  relatedResourceIds: string[];
+  status?: "proposed" | "active";
+  description?: string;
+  objective?: string;
+  activities?: string[];
+  impact?: string;
+  relatedEventSlugs?: string[];
+  academicYear?: AcademicYearId;
+  gallery?: string[];
+  relatedResourceIds?: string[];
 }
 
 export interface Member {
@@ -200,7 +201,8 @@ export interface AboutContent {
   vision: string;
   mission: string;
   objectives: string[];
-  whatWeDo: { title: string; description: string }[];
+  uniqueness: { title: string; description: string }[];
+  expectedOutcomes: { title: string; description: string }[];
 }
 
 export interface JoinApplicationPayload {

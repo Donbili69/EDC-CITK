@@ -12,10 +12,10 @@
     "Support Business Ventures",
     "Foster Collaboration"
   ],
-  "whatWeDo": [
+  "uniqueness": [
     {
       "title": "Real-world challenges",
-      "description": "Engage with local businesses and the community to identify and address pressing needs through entrepreneurial solutions."
+      "description": "Focus on entrepreneurial solutions to real-world problems, including identifying and addressing needs in local businesses and the community."
     },
     {
       "title": "Interdisciplinary approach",
@@ -26,24 +26,26 @@
       "description": "Give students leadership roles in organizing events, workshops, and programs while building hands-on responsibility."
     },
     {
-      "title": "Strong industry connections",
-      "description": "Expose students to local and national businesses, venture capitalists, startup ecosystems, and professional networks."
-    },
+      "title": "Industry connections",
+      "description": "Aim to build strategic connections with local and national businesses, venture capitalists, and startup ecosystems so students can access real-world networks and opportunities."
+    }
+  ],
+  "expectedOutcomes": [
     {
-      "title": "Entrepreneurial mindset",
-      "description": "Develop critical thinking, problem-solving, leadership, innovation, and business-oriented thinking."
+      "title": "Enhanced entrepreneurial mindset",
+      "description": "Students develop critical thinking, problem-solving, and leadership skills, fostering a culture of innovation and business-oriented thinking."
     },
     {
       "title": "Startup incubation and support",
-      "description": "Provide mentorship, resources, networking opportunities, and support for students launching real-world ventures."
+      "description": "Mentorship, resources, and networking opportunities can help students launch startups and develop real-world business ventures."
     },
     {
       "title": "Industry exposure and collaborations",
-      "description": "Organize workshops, guest lectures, and industrial visits that connect students with entrepreneurs, investors, and business leaders."
+      "description": "Workshops, guest lectures, and industrial visits can provide insights from entrepreneurs, investors, and business leaders."
     },
     {
       "title": "Skill development and competency building",
-      "description": "Build hands-on experience in business planning, financial management, marketing strategies, and technological integration."
+      "description": "Members can gain hands-on experience in business planning, financial management, marketing strategies, and technological integration."
     }
   ]
 }
