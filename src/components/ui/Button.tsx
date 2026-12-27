@@ -16,7 +16,7 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 text-small font-medium transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded px-5 py-2.5 text-small font-medium transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none";
 
 // Use as a real button:  <Button onClick={...}>Save changes</Button>
 // Use as a link:          <Button href="/events">Explore events</Button>

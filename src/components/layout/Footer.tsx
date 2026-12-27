@@ -21,7 +21,7 @@ export function Footer() {
 
           return (
             <div key={group.title}>
-              <div className="text-micro uppercase tracking-wide text-on-panel/40">
+              <div className="text-micro uppercase tracking-wide text-on-panel/80">
                 {group.title}
               </div>
               <ul className="mt-3 flex flex-col gap-2">
@@ -29,7 +29,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-small text-on-panel/80 hover:text-on-panel"
+                      className="inline-flex min-h-11 items-center text-small text-on-panel/80 hover:text-on-panel"
                     >
                       {item.label}
                     </Link>
@@ -42,7 +42,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-on-panel/15">
-        <div className="container-page flex flex-col gap-2 py-5 text-micro text-on-panel/40 md:flex-row md:items-center md:justify-between">
+        <div className="container-page flex flex-col gap-2 py-5 text-micro text-on-panel/80 md:flex-row md:items-center md:justify-between">
           <span>© {new Date().getFullYear()} EDC CITK. All rights reserved.</span>
           <span>Built by the EDC CITK developer team.</span>
         </div>

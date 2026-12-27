@@ -16,7 +16,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Previous page"
-        className="px-3 py-2 text-small text-ink-600 hover:text-ink disabled:opacity-30 disabled:pointer-events-none"
+        className="min-h-11 px-3 py-2 text-small text-ink-600 hover:text-ink disabled:pointer-events-none disabled:opacity-30"
       >
         ← Prev
       </button>
@@ -27,7 +27,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
           type="button"
           onClick={() => onPageChange(page)}
           aria-current={page === currentPage ? "page" : undefined}
-          className={`h-9 w-9 text-small transition-colors ${
+          className={`min-h-11 min-w-11 text-small transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal ${
             page === currentPage ? "bg-signal text-paper" : "text-ink-600 hover:bg-ink/5"
           }`}
         >
@@ -40,7 +40,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next page"
-        className="px-3 py-2 text-small text-ink-600 hover:text-ink disabled:opacity-30 disabled:pointer-events-none"
+        className="min-h-11 px-3 py-2 text-small text-ink-600 hover:text-ink disabled:pointer-events-none disabled:opacity-30"
       >
         Next →
       </button>
