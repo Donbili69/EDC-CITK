@@ -3,24 +3,48 @@
     "slug": "founders-talks-fireside-chats",
     "title": "Founder's Talks & Fireside Chats",
     "status": "proposed",
-    "description": "Monthly interactive sessions with startup founders, venture capitalists and industry experts."
+    "description": "Monthly interactive sessions with startup founders, venture capitalists and industry experts.",
+    "objective": "Placeholder: objective pending approved content.",
+    "activities": ["Placeholder: activity details pending approved content."],
+    "impact": "Placeholder: impact information pending approved content.",
+    "relatedEventSlugs": [],
+    "gallery": [],
+    "relatedResourceIds": []
   },
   {
     "slug": "hack-a-startup",
     "title": "Hack-a-Startup",
     "status": "proposed",
-    "description": "A 36-hour startup-building hackathon where teams develop business models and MVPs with mentorship support."
+    "description": "A 36-hour startup-building hackathon where teams develop business models and MVPs with mentorship support.",
+    "objective": "Placeholder: objective pending approved content.",
+    "activities": ["Placeholder: activity details pending approved content."],
+    "impact": "Placeholder: impact information pending approved content.",
+    "relatedEventSlugs": [],
+    "gallery": [],
+    "relatedResourceIds": []
   },
   {
     "slug": "women-in-entrepreneurship-conclave",
     "title": "Women in Entrepreneurship Conclave",
     "status": "proposed",
-    "description": "An initiative to empower aspiring women entrepreneurs through mentorship, panel discussions and networking."
+    "description": "An initiative to empower aspiring women entrepreneurs through mentorship, panel discussions and networking.",
+    "objective": "Placeholder: objective pending approved content.",
+    "activities": ["Placeholder: activity details pending approved content."],
+    "impact": "Placeholder: impact information pending approved content.",
+    "relatedEventSlugs": [],
+    "gallery": [],
+    "relatedResourceIds": []
   },
   {
     "slug": "cross-college-collaborations",
     "title": "Cross-College Collaborations",
     "status": "proposed",
-    "description": "Partnering with entrepreneurship cells of IITs, IIMs and other institutions for joint competitions and exchange programs."
+    "description": "Partnering with entrepreneurship cells of IITs, IIMs and other institutions for joint competitions and exchange programs.",
+    "objective": "Placeholder: objective pending approved content.",
+    "activities": ["Placeholder: activity details pending approved content."],
+    "impact": "Placeholder: impact information pending approved content.",
+    "relatedEventSlugs": [],
+    "gallery": [],
+    "relatedResourceIds": []
   }
 ]
