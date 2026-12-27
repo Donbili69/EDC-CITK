@@ -1,0 +1,12 @@
+interface JsonLdProps {
+  data: Record<string, unknown>;
+}
+
+export function JsonLd({ data }: JsonLdProps) {
+  const serialized = JSON.stringify(data);
+  if (serialized === undefined) {
+    throw new Error("Structured data could not be serialized.");
+  }
+
+  return <script type="application/ld+json">{serialized.replace(/</g, "\\u003c")}</script>;
+}
