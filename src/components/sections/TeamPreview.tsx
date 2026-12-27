@@ -1,51 +1,40 @@
 import type { Member } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
-import { MediaImage } from "@/components/ui/MediaImage";
 import { Section } from "@/components/ui/Section";
 import { isRouteEnabled } from "@/lib/config/navigation";
+import { MemberCard } from "@/components/sections/MemberCard";
 
 export function TeamPreview({ members }: { members: Member[] }) {
   const teamEnabled = isRouteEnabled("/team");
 
+  if (members.length === 0) return null;
+
   return (
-    <Section>
-      <div>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-display-md font-medium">Core team</h2>
-          {teamEnabled && (
-            <Button href="/team" variant="ghost" className="hidden px-0 md:inline-flex">
-              Meet the full team
-            </Button>
-          )}
-        </div>
-
-        <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-5">
-          {members.map((member) => (
-            <div key={member.id}>
-              <div className="w-20">
-                <MediaImage src={member.photo} alt="" aspect="1/1" />
-              </div>
-              <div className="mt-3 text-small font-medium">{member.name}</div>
-              <div className="text-micro text-ink-600">{member.role}</div>
-            </div>
-          ))}
-        </div>
-
-        {teamEnabled && (
-          <Button href="/team" variant="ghost" className="mt-6 w-full md:hidden">
-            Meet the full team
-          </Button>
-        )}
-      </div>
+    <Section title="Core team">
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-5">
+        {members.map((member) => (
+          <li key={member.id}>
+            <MemberCard
+              member={member}
+              profileEnabled={isRouteEnabled("/team/[id]")}
+              featured={member.tier === "chief"}
+            />
+          </li>
+        ))}
+      </ul>
+      {teamEnabled && (
+        <Button href="/team" variant="ghost" className="mt-6 px-0">
+          Meet the full team
+        </Button>
+      )}
     </Section>
   );
 }
 
 export function FinalCta() {
   const joinEnabled = isRouteEnabled("/connect/join");
-  const contactEnabled = isRouteEnabled("/connect/contact");
-
-  if (!joinEnabled && !contactEnabled) return null;
+  const collaborateEnabled = isRouteEnabled("/connect/collaborate");
+  const connectEnabled = isRouteEnabled("/connect");
 
   return (
     <section className="border-t border-line py-16 md:py-20">
@@ -56,15 +45,20 @@ export function FinalCta() {
             Join the club, collaborate with us, or invite us to your campus.
           </p>
         </div>
-        <div className="flex shrink-0 gap-3">
+        <div className="flex flex-wrap gap-3">
           {joinEnabled && (
             <Button href="/connect/join" variant="primary">
               Join EDC
             </Button>
           )}
-          {contactEnabled && (
-            <Button href="/connect/contact" variant="secondary">
-              Contact us
+          {collaborateEnabled && (
+            <Button href="/connect/collaborate" variant="secondary">
+              Collaborate
+            </Button>
+          )}
+          {connectEnabled && (
+            <Button href="/connect" variant="secondary">
+              Connect
             </Button>
           )}
         </div>

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { siteConfig } from "@/lib/config/site";
 
 interface BreadcrumbItem {
   label: string;
-  href?: string;
+  href: string;
 }
 
 interface BreadcrumbsProps {
@@ -12,6 +14,18 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.label,
+            item: new URL(item.href, siteConfig.url).toString(),
+          })),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="text-small text-ink-600">
         <ol className="flex flex-wrap items-center gap-2">
           {items.map((item, index) => {
@@ -23,15 +37,13 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                   <span aria-current="page" className="text-ink">
                     {item.label}
                   </span>
-                ) : item.href ? (
+                ) : (
                   <Link
                     href={item.href}
-                    className="underline transition-colors duration-150 hover:text-ink"
+                    className="inline-flex min-h-11 items-center underline transition-colors duration-150 hover:text-ink"
                   >
                     {item.label}
                   </Link>
-                ) : (
-                  <span>{item.label}</span>
                 )}
                 {!isCurrent && <span aria-hidden="true">/</span>}
               </li>

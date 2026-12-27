@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
 import { siteConfig } from "@/lib/config/site";
+import { getAnnouncements } from "@/lib/api/announcements";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -19,7 +21,6 @@ const inter = Inter({
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#F6F4EE",
 };
 
 export const metadata: Metadata = {
@@ -38,7 +39,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const announcements = await getAnnouncements();
+
   return (
     <html
       lang="en"
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <AnnouncementBanner announcements={announcements} />
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

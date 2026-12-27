@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from "react";
 
 const fieldClasses =
-  "w-full border border-line bg-paper px-3.5 py-2.5 text-small text-ink placeholder:text-ink-400 focus:border-ink";
+  "min-h-11 w-full border border-line bg-paper px-3.5 py-2.5 text-small text-ink placeholder:text-ink-600 focus:border-ink";
 
 interface FieldWrapperProps {
   label: string;

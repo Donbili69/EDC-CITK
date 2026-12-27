@@ -7,11 +7,10 @@ import { isRouteEnabled } from "@/lib/config/navigation";
 
 interface HeroProps {
   headline: string;
-  intro: string;
   nextEvent?: Pick<EventSummary, "slug" | "title" | "date">;
 }
 
-export function Hero({ headline, intro, nextEvent }: HeroProps) {
+export function Hero({ headline, nextEvent }: HeroProps) {
   return (
     <section className="border-b border-line">
       <div className="container-page grid grid-cols-1 gap-12 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] md:items-center md:gap-16 md:py-24">
@@ -20,7 +19,9 @@ export function Hero({ headline, intro, nextEvent }: HeroProps) {
           <h1 className="mt-4 max-w-[22ch] break-words text-display-lg font-medium md:text-display-xl">
             {headline}
           </h1>
-          <p className="mt-5 max-w-prose text-body text-ink-600">{intro}</p>
+          <p className="mt-3 text-small text-ink-600">
+            Established {formatDate(siteConfig.established)}
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/events" variant="primary">
               Explore events
@@ -37,18 +38,17 @@ export function Hero({ headline, intro, nextEvent }: HeroProps) {
           <h2 className="mb-3 text-small font-medium">At a glance</h2>
           <dl className="border-t border-line text-small">
             <div className="border-b border-line py-4">
-              <dt className="text-ink-400">Established</dt>
-              <dd className="mt-1 font-medium">{formatDate(siteConfig.established)}</dd>
-            </div>
-            <div className="border-b border-line py-4">
-              <dt className="text-ink-400">Institute</dt>
+              <dt className="text-ink-600">Institute</dt>
               <dd className="mt-1 font-medium">{siteConfig.institute}</dd>
             </div>
             {nextEvent && (
               <div className="border-b border-line py-4">
-                <dt className="text-ink-400">Next event</dt>
+                <dt className="text-ink-600">Next event</dt>
                 <dd className="mt-1 font-medium">
-                  <Link className="underline underline-offset-4" href={`/events/${nextEvent.slug}`}>
+                  <Link
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
+                    href={`/events/${nextEvent.slug}`}
+                  >
                     {nextEvent.title}
                   </Link>
                 </dd>

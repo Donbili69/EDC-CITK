@@ -33,14 +33,29 @@ for staged files during commits.
 push to `main`. A PR with a red check should not be merged — this is the
 backstop for mistakes the pre-commit hook didn't catch.
 
-## Current routes
+## V1 routes
 
 - `/` — Home
 - `/about` — About EDC CITK
+- `/achievements` — Achievement directory
+- `/alumni` and `/alumni/[id]` — Alumni directory and profiles
+- `/connect` and `/connect/{join,collaborate,invite,mentor,contact}` — UI-only contact flows
+- `/ecosystem` and `/ecosystem/[topic]` — Ecosystem overview and topic pages
 - `/events` — Event archive
 - `/events/[slug]` — Event details
 - `/initiatives` — Proposed initiatives
+- `/initiatives/[slug]` — Initiative details
+- `/gallery`, `/gallery/[year]`, and `/gallery/[year]/[eventSlug]` — Gallery archive
+- `/insights` and `/insights/[slug]` — Articles
+- `/resources` — Resource library
+- `/team` and `/team/[id]` — Team directory and profiles
 - `/robots.txt` and `/sitemap.xml` — generated metadata routes
+
+Routes built in Phase 4 remain disabled by default and return 404 in production
+until their `enabled` flags are approved in `src/lib/config/navigation.ts`.
+Pages use placeholder mock content until the club approves real copy and media.
+Connect forms validate locally and do not send or save submissions; the
+approved club contact email is still pending confirmation.
 
 ## How this project is organized
 
@@ -63,6 +78,8 @@ src/
 `src/app/loading.tsx`, `src/app/error.tsx`, and `src/app/not-found.tsx` provide
 shared route-segment feedback. `src/app/sitemap.ts` and `src/app/robots.ts`
 generate the sitemap and robots metadata.
+The shared component props and usage examples are documented in
+[`docs/COMPONENTS.md`](docs/COMPONENTS.md).
 
 The current data flow for page content is:
 
@@ -72,7 +89,8 @@ src/lib/types -> src/lib/mock-data -> src/lib/api
 ```
 
 Initiatives are proposal-stage mock content. The `/initiatives` route lists
-proposed items only; detail routes are not implemented.
+proposed items only. Initiative detail pages are implemented but remain hidden
+until their route-only flag is enabled.
 
 ## The one rule that matters most
 
@@ -80,7 +98,8 @@ proposed items only; detail routes are not implemented.
 team members, achievements, etc. — add it to `lib/mock-data`, fetch it
 through a typed function in `lib/api`, and pass it into your component as a
 prop. This is what lets us swap mock data for the real backend in Phase 2
-without rewriting every page. Look at `app/page.tsx` for the pattern.
+without rewriting every page. Real backend integration is V2 monolith work.
+Look at `app/page.tsx` for the pattern.
 
 ## Building a new page
 
@@ -93,6 +112,14 @@ without rewriting every page. Look at `app/page.tsx` for the pattern.
 4. Use only `components/ui/*` for buttons, cards, and badges. If you need a
    variant that doesn't exist, add it to the shared component — don't
    fork a styled copy.
+
+## Publishing a page
+
+Follow [`docs/PAGE_TEMPLATE.md`](docs/PAGE_TEMPLATE.md) when building a page.
+In production, the route guard hides pages whose `enabled` flag is `false`;
+the deployment host must set `NEXT_PUBLIC_SITE_ENV=production` at build time
+to enforce this. With the variable unset, unfinished pages remain available
+for development and preview.
 
 ## Design tokens
 
@@ -111,7 +138,9 @@ these files — extend them instead so the whole site stays consistent.
 
 - [ ] `npm run typecheck` passes
 - [ ] `npm run lint` passes
+- [ ] `npm run build` passes
 - [ ] Built and checked at mobile width first, then tablet/desktop
 - [ ] No hardcoded content — data comes from `lib/api`
 - [ ] Reused `components/ui` primitives rather than one-off styles
 - [ ] Keyboard-tab through the page — focus state should always be visible
+- [ ] Keep the route disabled until its real content is approved

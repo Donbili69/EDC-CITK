@@ -5,6 +5,7 @@ export interface NavItem {
   label: string;
   href: string;
   enabled: boolean;
+  routeOnly?: boolean;
   children?: NavItem[];
 }
 
@@ -35,6 +36,14 @@ const initiativesItem: NavItem = {
   label: "Initiatives",
   href: "/initiatives",
   enabled: true,
+  children: [
+    {
+      label: "Initiative detail route",
+      href: "/initiatives/[slug]",
+      enabled: false,
+      routeOnly: true,
+    },
+  ],
 };
 
 const ecosystemItem: NavItem = {
@@ -61,6 +70,12 @@ const teamItem: NavItem = {
     { label: "Chief & Asst. Chief Convener", href: "/team#chief-conveners", enabled: false },
     { label: "Core Body - Conveners", href: "/team#conveners", enabled: false },
     { label: "Teams - Incharges & Coordinators", href: "/team#teams", enabled: false },
+    {
+      label: "Team profile route",
+      href: "/team/[id]",
+      enabled: false,
+      routeOnly: true,
+    },
   ],
 };
 
@@ -87,6 +102,14 @@ const alumniItem: NavItem = {
   label: "Alumni",
   href: "/alumni",
   enabled: false,
+  children: [
+    {
+      label: "Alumni profile route",
+      href: "/alumni/[id]",
+      enabled: false,
+      routeOnly: true,
+    },
+  ],
 };
 
 const resourcesItem: NavItem = {
@@ -99,12 +122,34 @@ const insightsItem: NavItem = {
   label: "Insights",
   href: "/insights",
   enabled: false,
+  children: [
+    {
+      label: "Article route",
+      href: "/insights/[slug]",
+      enabled: false,
+      routeOnly: true,
+    },
+  ],
 };
 
 const galleryItem: NavItem = {
   label: "Gallery",
   href: "/gallery",
   enabled: false,
+  children: [
+    {
+      label: "Gallery year route",
+      href: "/gallery/[year]",
+      enabled: false,
+      routeOnly: true,
+    },
+    {
+      label: "Gallery event route",
+      href: "/gallery/[year]/[eventSlug]",
+      enabled: false,
+      routeOnly: true,
+    },
+  ],
 };
 
 export const mainNav: NavItem[] = [
@@ -143,7 +188,7 @@ export function visibleItems(items: NavItem[]): NavItem[] {
     if (!item.enabled) return [];
 
     if (item.children) {
-      const children = item.children.filter((child) => child.enabled);
+      const children = item.children.filter((child) => child.enabled && !child.routeOnly);
       if (children.length === 0) return [{ ...item, children: undefined }];
       return [{ ...item, children }];
     }
@@ -183,7 +228,9 @@ export function getEnabledPaths(): string[] {
   return Array.from(
     new Set([
       "/",
-      ...configItems.filter((item) => item.enabled).map((item) => routePath(item.href)),
+      ...configItems
+        .filter((item) => item.enabled && !item.routeOnly)
+        .map((item) => routePath(item.href)),
     ]),
   );
 }

@@ -89,7 +89,7 @@ export function NavDropdown({ item, open, onToggle, onClose }: NavDropdownProps)
                 href={child.href}
                 onClick={onClose}
                 aria-current={isCurrentPage(child.href, pathname) ? "page" : undefined}
-                className={`block px-4 py-2 text-small ${
+                className={`flex min-h-11 items-center px-4 py-2 text-small ${
                   childActive ? "text-ink" : "text-ink-600 hover:bg-paper-dim hover:text-ink"
                 }`}
               >

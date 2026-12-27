@@ -31,7 +31,7 @@ export function MediaImage({
   if (!src || !src.startsWith("/") || src.startsWith("//")) {
     return (
       <div
-        className={`${wrapperClassName} flex items-center justify-center bg-paper-dim text-small text-ink-400`}
+        className={`${wrapperClassName} flex items-center justify-center bg-paper-dim text-small text-ink-600`}
         style={{ aspectRatio: aspectRatios[aspect] }}
         role={alt === "" ? undefined : "img"}
         aria-label={alt === "" ? undefined : alt}
