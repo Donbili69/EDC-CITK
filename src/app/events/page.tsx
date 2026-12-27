@@ -4,13 +4,22 @@ import { EventsExplorer } from "@/components/sections/EventsExplorer";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getEvents, getEventYears, getEventCategories } from "@/lib/api/events";
+import { requireRoute } from "@/lib/config/route-guard";
 
 export const metadata: Metadata = {
   title: "Events",
   description: "Upcoming, ongoing and past events by EDC CITK, archived by academic year.",
+  alternates: { canonical: "/events" },
+  openGraph: {
+    title: "Events",
+    description: "Upcoming, ongoing and past events by EDC CITK, archived by academic year.",
+    url: "/events",
+    type: "website",
+  },
 };
 
 export default async function EventsPage() {
+  requireRoute("/events");
   const [events, years, categories] = await Promise.all([
     getEvents(),
     getEventYears(),
