@@ -255,3 +255,10 @@ export type FormSubmission =
   | { kind: "invite"; payload: WorkshopRequestPayload }
   | { kind: "mentor"; payload: MentorRequestPayload }
   | { kind: "contact"; payload: ContactPayload };
+
+export interface ConnectOption {
+  kind: FormSubmission["kind"];
+  title: string;
+  audience: string;
+  href: string;
+}

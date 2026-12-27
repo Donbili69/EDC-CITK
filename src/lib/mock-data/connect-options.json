@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "join",
+    "title": "Join EDC",
+    "audience": "For students interested in joining the club.",
+    "href": "/connect/join"
+  },
+  {
+    "kind": "collaborate",
+    "title": "Collaborate with EDC",
+    "audience": "For organizations, individuals, and companies.",
+    "href": "/connect/collaborate"
+  },
+  {
+    "kind": "invite",
+    "title": "Invite EDC",
+    "audience": "For institutions planning an event or workshop.",
+    "href": "/connect/invite"
+  },
+  {
+    "kind": "mentor",
+    "title": "Become a mentor",
+    "audience": "For mentors and experts who want to support the club.",
+    "href": "/connect/mentor"
+  },
+  {
+    "kind": "contact",
+    "title": "Contact us",
+    "audience": "For general questions and communication.",
+    "href": "/connect/contact"
+  }
+]
