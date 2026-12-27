@@ -33,13 +33,19 @@
 
 ## Quality checks
 
-- [ ] Run `pnpm typecheck`, `pnpm lint`, and `pnpm build`.
+- [ ] Run `npm run typecheck`, `npm run lint`, and `npm run build`.
 - [ ] Run Lighthouse for Home and Events; resolve launch-blocking findings.
 - [ ] Complete a keyboard-only walkthrough of every enabled route.
 - [ ] Check the site on a phone-sized viewport and verify there is no horizontal
       overflow, blocked navigation, or unreadable content.
 - [ ] Verify all page metadata, links, loading/error/empty states, and sitemap
       entries.
+- [ ] Verify each enabled route is present in the production sitemap and each
+      disabled route returns 404 with `NEXT_PUBLIC_SITE_ENV=production`.
+- [ ] Confirm every displayed image has appropriate alternative text and uses
+      the shared `MediaImage` component.
+- [ ] Submit each Connect form in a browser; verify client-side errors and the
+      honest preview-only alert, with no network request or sent/saved claim.
 
 ## Deploy and rollback
 
@@ -50,3 +56,12 @@
 - [ ] Document the currently deployed release and rollback target.
 - [ ] If a launch issue occurs, redeploy the last known-good release and verify
       the rollback over HTTPS.
+
+## V1 unpublished routes and forms
+
+- [ ] Set `NEXT_PUBLIC_SITE_ENV=production` at build time for the public site
+      and verify that a route with `enabled: false` returns 404.
+- [ ] Keep each new route disabled until its real content is approved; verify
+      the sitemap contains only enabled routes.
+- [ ] Confirm the approved club contact email before publishing Connect forms.
+      Current forms validate locally and do not send or save submissions.

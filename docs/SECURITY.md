@@ -55,3 +55,15 @@ documents, screenshots, and generated files before opening a pull request.
    from the repository owner.
 5. Record what was exposed, when it was discovered, containment steps, and any
    follow-up required. Do not include the secret or personal data in the report.
+
+## V1 route and form behavior
+
+- Phase 4 routes use typed mock data. Routes with `enabled: false` are hidden by
+  the route guard only when the deployment sets `NEXT_PUBLIC_SITE_ENV=production`
+  at build time.
+- Connect forms perform client-side validation and show a preview-only notice;
+  they do not send or save form data. The approved club contact email is still
+  pending confirmation.
+- Authentication, authorization, rate limiting, CSRF protection, session
+  security, and server-side input validation are not implemented here. They
+  remain backend work tracked under V2 monolith items BE1–BE8.
