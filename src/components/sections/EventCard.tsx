@@ -20,7 +20,12 @@ export function EventCard({
   return (
     <Link href={`/events/${event.slug}`} className="block h-full">
       <Card featured={featured} className="h-full p-5 transition-colors hover:border-ink/40">
-        <MediaImage src={event.coverImage} alt="" aspect="16/9" className="mb-4" />
+        <MediaImage
+          src={event.coverImage}
+          alt={`Cover image for ${event.title}`}
+          aspect="16/9"
+          className="mb-4"
+        />
         <div className="flex flex-wrap gap-2">
           <Badge tone="signal">{event.category}</Badge>
           {showStatus && <EventStatusBadge status={event.status} />}

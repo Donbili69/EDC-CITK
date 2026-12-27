@@ -1,7 +1,11 @@
 import type { EcosystemNode } from "@/lib/types";
 import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
+import { isRouteEnabled } from "@/lib/config/navigation";
 
 export function EcosystemStrip({ nodes }: { nodes: EcosystemNode[] }) {
+  const ecosystemEnabled = isRouteEnabled("/ecosystem");
+
   return (
     <Section title="The EDC ecosystem" tone="panel">
       <ol className="flex flex-wrap items-center gap-x-3 gap-y-3">
@@ -12,6 +16,11 @@ export function EcosystemStrip({ nodes }: { nodes: EcosystemNode[] }) {
           </li>
         ))}
       </ol>
+      {ecosystemEnabled && (
+        <Button href="/ecosystem" variant="secondary" className="mt-6">
+          Explore the ecosystem
+        </Button>
+      )}
     </Section>
   );
 }

@@ -26,23 +26,35 @@ export function EventsExplorer({ events, years, categories }: EventsExplorerProp
   const statusFromUrl: EventStatus =
     requestedStatus === "upcoming" || requestedStatus === "ongoing" || requestedStatus === "past"
       ? requestedStatus
-      : events.some((event) => event.status === "upcoming")
-        ? "upcoming"
-        : "past";
+      : (() => {
+          const requestedCategory = searchParams.get("category");
+          const categoryEvents = requestedCategory
+            ? events.filter((event) => event.category === requestedCategory)
+            : events;
+          return categoryEvents.some((event) => event.status === "upcoming")
+            ? "upcoming"
+            : categoryEvents.some((event) => event.status === "ongoing")
+              ? "ongoing"
+              : "past";
+        })();
+  const requestedCategory = searchParams.get("category") ?? "";
+  const categoryFromUrl = categories.includes(requestedCategory) ? requestedCategory : "";
 
   return (
     <EventsExplorerContent
-      key={statusFromUrl}
+      key={`${statusFromUrl}:${categoryFromUrl}`}
       events={events}
       years={years}
       categories={categories}
       initialStatus={statusFromUrl}
+      initialCategory={categoryFromUrl}
     />
   );
 }
 
 interface EventsExplorerContentProps extends EventsExplorerProps {
   initialStatus: EventStatus;
+  initialCategory: string;
 }
 
 function EventsExplorerContent({
@@ -50,10 +62,11 @@ function EventsExplorerContent({
   years,
   categories,
   initialStatus,
+  initialCategory,
 }: EventsExplorerContentProps) {
   const [status, setStatus] = useState<EventStatus>(initialStatus);
   const [year, setYear] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(initialCategory);
   const [page, setPage] = useState(1);
 
   const counts = useMemo(
@@ -86,6 +99,9 @@ function EventsExplorerContent({
   return (
     <div>
       <Tabs
+        idPrefix="events-status"
+        label="Filter by event status"
+        panelId="events-status-panel"
         value={status}
         onChange={(v) => {
           setStatus(v as EventStatus);
@@ -98,71 +114,78 @@ function EventsExplorerContent({
         ]}
       />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-[1fr_1fr_auto] md:items-end">
-        <Select
-          id="filter-year"
-          label="Academic year"
-          value={year}
-          onChange={(e) => {
-            setYear(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All years</option>
-          {years.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </Select>
-
-        <Select
-          id="filter-category"
-          label="Category"
-          value={category}
-          onChange={(e) => {
-            setCategory(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </Select>
-
-        {hasFilters && (
-          <Button
-            variant="ghost"
-            onClick={() => {
-              setYear("");
-              setCategory("");
+      <div
+        id="events-status-panel"
+        role="tabpanel"
+        aria-labelledby={`events-status-tab-${status}`}
+        tabIndex={0}
+      >
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-[1fr_1fr_auto] md:items-end">
+          <Select
+            id="filter-year"
+            label="Academic year"
+            value={year}
+            onChange={(e) => {
+              setYear(e.target.value);
               setPage(1);
             }}
           >
-            Clear filters
-          </Button>
-        )}
-      </div>
-
-      <div role="tabpanel" className="mt-8">
-        {pageItems.length === 0 ? (
-          <p className="border border-dashed border-line py-16 text-ink-600">
-            No {status} events match these filters.
-          </p>
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {pageItems.map((event) => (
-              <EventCard key={event.slug} event={event} />
+            <option value="">All years</option>
+            {years.map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
             ))}
-          </div>
-        )}
-      </div>
+          </Select>
 
-      <div className="mt-10">
-        <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+          <Select
+            id="filter-category"
+            label="Category"
+            value={category}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All categories</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </Select>
+
+          {hasFilters && (
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setYear("");
+                setCategory("");
+                setPage(1);
+              }}
+            >
+              Clear filters
+            </Button>
+          )}
+        </div>
+
+        <div aria-live="polite" className="mt-8">
+          {pageItems.length === 0 ? (
+            <p className="border border-dashed border-line py-16 text-ink-600">
+              No {status} events match these filters.
+            </p>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {pageItems.map((event) => (
+                <EventCard key={event.slug} event={event} />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-10">
+          <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+        </div>
       </div>
     </div>
   );
