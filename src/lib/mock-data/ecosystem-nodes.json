@@ -32,7 +32,7 @@
     "label": "Competitions",
     "order": 5,
     "summary": "Placeholder: competitions in the ecosystem.",
-    "href": "/events"
+    "href": "/events?category=Competition"
   },
   {
     "id": "industry",
@@ -53,6 +53,6 @@
     "label": "Alumni",
     "order": 8,
     "summary": "Placeholder: alumni participation in the ecosystem.",
-    "href": "/ecosystem/alumni"
+    "href": "/alumni"
   }
 ]
